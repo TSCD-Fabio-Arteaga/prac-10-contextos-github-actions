@@ -1,0 +1,179 @@
+name: Contextos de GitHub Actions
+run-name: "Contextos (${{ github.event_name }})"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      entorno:
+        description: Entorno de despliegue simulado
+        type: choice
+        options: [desarrollo, produccion]
+        default: desarrollo
+        required: true
+      nombre:
+        description: Nombre para el saludo
+        type: string
+        default: Invitado
+      diagnostico:
+        description: Ejecutar el diagnostico seguro
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PROYECTO: practica-10
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    outputs:
+      entorno: ${{ steps.decidir.outputs.entorno }}
+    steps:
+      - id: decidir
+        name: Decidir el entorno (inputs y steps)
+        env:
+          EVENTO: ${{ github.event_name }}
+          ENTORNO_PEDIDO: ${{ inputs.entorno }}
+        run: |
+          entorno="${ENTORNO_PEDIDO:-desarrollo}"
+          echo "entorno=$entorno" >> "$GITHUB_OUTPUT"
+          echo "evento=$EVENTO entorno=$entorno"
+      - name: Comprobar el paso anterior
+        if: ${{ steps.decidir.conclusion == 'success' }}
+        env:
+          SALIDA: ${{ steps.decidir.outputs.entorno }}
+        run: echo "steps.decidir.outputs.entorno=$SALIDA"
+
+  matriz:
+    needs: preparar
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Valores de matrix, strategy y runner
+        run: |
+          echo "matrix.os=${{ matrix.os }}"
+          echo "runner.os=${{ runner.os }} runner.arch=${{ runner.arch }}"
+          echo "strategy.job-index=${{ strategy.job-index }} de strategy.job-total=${{ strategy.job-total }}"
+      - name: Solo en Linux (runner.os)
+        if: runner.os == 'Linux'
+        run: uname -sr
+      - name: Solo en Windows (runner.os)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: $PSVersionTable.PSVersion.ToString()
+      - name: Fichero temporal (runner.temp)
+        run: |
+          echo "temporal de ${{ matrix.os }}" > "$RUNNER_TEMP/archivo.txt"
+          cat "$RUNNER_TEMP/archivo.txt"
+
+  evento:
+    runs-on: ubuntu-latest
+    steps:
+      # Los datos del evento los escribe quien lo provoca: se pasan por env,
+      # nunca se interpolan dentro del script (inyeccion de comandos).
+      - name: Datos de un push
+        if: github.event_name == 'push'
+        env:
+          MENSAJE: ${{ github.event.head_commit.message }}
+        run: printf 'primera linea del commit=%s\n' "$(printf '%s' "$MENSAJE" | head -n 1)"
+      - name: Datos de una pull request
+        if: github.event_name == 'pull_request'
+        env:
+          NUMERO: ${{ github.event.pull_request.number }}
+          TITULO: ${{ github.event.pull_request.title }}
+        run: printf 'pr=%s titulo=%s\n' "$NUMERO" "$TITULO"
+      - name: Evento manual
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "ejecucion lanzada a mano"
+
+  desplegar:
+    needs: preparar
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      NOMBRE: ${{ inputs.nombre }}
+    steps:
+      - name: Saludo (inputs.nombre)
+        run: printf 'Hola, %s\n' "$NOMBRE"
+      - name: Despliegue de desarrollo
+        if: inputs.entorno == 'desarrollo'
+        run: echo "Despliegue SIMULADO en desarrollo (sin comprobaciones extra)"
+      - name: Comprobacion previa a produccion
+        if: inputs.entorno == 'produccion'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "produccion solo desde main"
+            exit 1
+          fi
+          echo "rama correcta: $GITHUB_REF_NAME"
+      - name: Despliegue de produccion
+        if: inputs.entorno == 'produccion'
+        run: echo "Despliegue SIMULADO en produccion"
+
+  diagnostico:
+    needs: preparar
+    if: github.event_name != 'workflow_dispatch' || inputs.diagnostico
+    runs-on: ubuntu-latest
+    env:
+      JOB_ENV: diagnostico
+    steps:
+      # Lista blanca: cada campo se elige a mano. Nunca toJSON(github),
+      # toJSON(env) ni toJSON(secrets).
+      - name: Diagnostico seguro
+        env:
+          D_REPO: ${{ github.repository }}
+          D_EVENTO: ${{ github.event_name }}
+          D_RAMA: ${{ github.ref_name }}
+          D_SHA: ${{ github.sha }}
+          D_WORKFLOW: ${{ github.workflow }}
+          D_RUN: ${{ github.run_number }}
+          D_ES_BOT: ${{ endsWith(github.actor, '[bot]') }}
+          D_OS: ${{ runner.os }}
+          D_ARCH: ${{ runner.arch }}
+          D_ESTADO: ${{ job.status }}
+          D_ENTORNO: ${{ needs.preparar.outputs.entorno }}
+          D_SALUDO: ${{ vars.SALUDO }}
+          TOKEN_DEMO: ${{ secrets.TOKEN_DEMO }}
+        run: |
+          echo "github.repository=$D_REPO"
+          echo "github.event_name=$D_EVENTO"
+          echo "github.ref_name=$D_RAMA"
+          echo "github.sha (corto)=${D_SHA:0:7}"
+          echo "github.workflow=$D_WORKFLOW"
+          echo "github.run_number=$D_RUN"
+          echo "actor es un bot=$D_ES_BOT"
+          echo "runner.os=$D_OS"
+          echo "runner.arch=$D_ARCH"
+          echo "job.status=$D_ESTADO"
+          echo "needs.preparar.outputs.entorno=$D_ENTORNO"
+          echo "env.PROYECTO=$PROYECTO env.JOB_ENV=$JOB_ENV"
+          echo "vars.SALUDO=${D_SALUDO:-(sin definir)}"
+          if [ -n "$TOKEN_DEMO" ]; then
+            echo "secrets.TOKEN_DEMO=configurado (valor no impreso)"
+          else
+            echo "secrets.TOKEN_DEMO=no disponible"
+          fi
+
+  resumen:
+    needs: [preparar, matriz, evento, desplegar, diagnostico]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resultado de cada job (needs)
+        run: |
+          echo "preparar=${{ needs.preparar.result }}"
+          echo "matriz=${{ needs.matriz.result }}"
+          echo "evento=${{ needs.evento.result }}"
+          echo "desplegar=${{ needs.desplegar.result }}"
+          echo "diagnostico=${{ needs.diagnostico.result }}"
