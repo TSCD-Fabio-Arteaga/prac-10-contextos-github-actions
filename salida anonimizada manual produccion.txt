@@ -1,0 +1,391 @@
+evento	Set up job	Current runner version: '2.338.2'
+evento	Set up job	##[group]Runner Image Provisioner
+evento	Set up job	Hosted Compute Agent
+evento	Set up job	Version: 20261111.635
+evento	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+evento	Set up job	Build Date: 2026-11-11T01:49:01Z
+evento	Set up job	Worker ID: {<guid>}
+evento	Set up job	Region: us-west-2
+evento	Set up job	Cloud: AWS
+evento	Set up job	##[endgroup]
+evento	Set up job	##[group]Operating System
+evento	Set up job	Ubuntu
+evento	Set up job	26.04.1
+evento	Set up job	LTS
+evento	Set up job	##[endgroup]
+evento	Set up job	##[group]Runner Image
+evento	Set up job	Image: ubuntu-26.04
+evento	Set up job	Version: 20261129.15.1
+evento	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+evento	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+evento	Set up job	##[endgroup]
+evento	Set up job	##[group]GITHUB_TOKEN Permissions
+evento	Set up job	Contents: read
+evento	Set up job	Metadata: read
+evento	Set up job	##[endgroup]
+evento	Set up job	Secret source: Actions
+evento	Set up job	Cache mode: write
+evento	Set up job	Prepare workflow directory
+evento	Set up job	Prepare all required actions
+evento	Set up job	Complete job name: evento
+evento	Evento manual	##[group]Run echo "ejecucion lanzada a mano"
+evento	Evento manual	echo "ejecucion lanzada a mano"
+evento	Evento manual	shell: /usr/bin/bash -e {0}
+evento	Evento manual	env:
+evento	Evento manual	  PROYECTO: practica-10
+evento	Evento manual	##[endgroup]
+evento	Evento manual	ejecucion lanzada a mano
+evento	Complete job	Cleaning up orphan processes
+preparar	Set up job	Current runner version: '2.338.2'
+preparar	Set up job	##[group]Runner Image Provisioner
+preparar	Set up job	Hosted Compute Agent
+preparar	Set up job	Version: 20261111.635
+preparar	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+preparar	Set up job	Build Date: 2026-11-11T01:49:01Z
+preparar	Set up job	Worker ID: {<guid>}
+preparar	Set up job	Region: centralus
+preparar	Set up job	Cloud: Azure
+preparar	Set up job	##[endgroup]
+preparar	Set up job	##[group]Operating System
+preparar	Set up job	Ubuntu
+preparar	Set up job	26.04.1
+preparar	Set up job	LTS
+preparar	Set up job	##[endgroup]
+preparar	Set up job	##[group]Runner Image
+preparar	Set up job	Image: ubuntu-26.04
+preparar	Set up job	Version: 20261129.15.1
+preparar	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+preparar	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+preparar	Set up job	##[endgroup]
+preparar	Set up job	##[group]GITHUB_TOKEN Permissions
+preparar	Set up job	Contents: read
+preparar	Set up job	Metadata: read
+preparar	Set up job	##[endgroup]
+preparar	Set up job	Secret source: Actions
+preparar	Set up job	Cache mode: write
+preparar	Set up job	Prepare workflow directory
+preparar	Set up job	Prepare all required actions
+preparar	Set up job	Complete job name: preparar
+preparar	Decidir el entorno (inputs y steps)	##[group]Run entorno="${ENTORNO_PEDIDO:-desarrollo}"
+preparar	Decidir el entorno (inputs y steps)	entorno="${ENTORNO_PEDIDO:-desarrollo}"
+preparar	Decidir el entorno (inputs y steps)	echo "entorno=$entorno" >> "$GITHUB_OUTPUT"
+preparar	Decidir el entorno (inputs y steps)	echo "evento=$EVENTO entorno=$entorno"
+preparar	Decidir el entorno (inputs y steps)	shell: /usr/bin/bash -e {0}
+preparar	Decidir el entorno (inputs y steps)	env:
+preparar	Decidir el entorno (inputs y steps)	  PROYECTO: practica-10
+preparar	Decidir el entorno (inputs y steps)	  EVENTO: workflow_dispatch
+preparar	Decidir el entorno (inputs y steps)	  ENTORNO_PEDIDO: produccion
+preparar	Decidir el entorno (inputs y steps)	##[endgroup]
+preparar	Decidir el entorno (inputs y steps)	evento=workflow_dispatch entorno=produccion
+preparar	Comprobar el paso anterior	##[group]Run echo "steps.decidir.outputs.entorno=$SALIDA"
+preparar	Comprobar el paso anterior	echo "steps.decidir.outputs.entorno=$SALIDA"
+preparar	Comprobar el paso anterior	shell: /usr/bin/bash -e {0}
+preparar	Comprobar el paso anterior	env:
+preparar	Comprobar el paso anterior	  PROYECTO: practica-10
+preparar	Comprobar el paso anterior	  SALIDA: produccion
+preparar	Comprobar el paso anterior	##[endgroup]
+preparar	Comprobar el paso anterior	steps.decidir.outputs.entorno=produccion
+preparar	Complete job	Evaluate and set job outputs
+preparar	Complete job	Set output 'entorno'
+preparar	Complete job	Cleaning up orphan processes
+matriz (windows-latest)	Set up job	Current runner version: '2.338.2'
+matriz (windows-latest)	Set up job	##[group]Runner Image Provisioner
+matriz (windows-latest)	Set up job	Hosted Compute Agent
+matriz (windows-latest)	Set up job	Version: 20261111.635
+matriz (windows-latest)	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+matriz (windows-latest)	Set up job	Build Date: 2026-11-11T01:49:01Z
+matriz (windows-latest)	Set up job	Worker ID: {<guid>}
+matriz (windows-latest)	Set up job	Region: westus2
+matriz (windows-latest)	Set up job	Cloud: Azure
+matriz (windows-latest)	Set up job	##[endgroup]
+matriz (windows-latest)	Set up job	##[group]Operating System
+matriz (windows-latest)	Set up job	Microsoft Windows Server 2025
+matriz (windows-latest)	Set up job	10.0.26100
+matriz (windows-latest)	Set up job	Datacenter
+matriz (windows-latest)	Set up job	##[endgroup]
+matriz (windows-latest)	Set up job	##[group]Runner Image
+matriz (windows-latest)	Set up job	Image: windows-2025-vs2026
+matriz (windows-latest)	Set up job	Version: 20261123.321.1
+matriz (windows-latest)	Set up job	Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+matriz (windows-latest)	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+matriz (windows-latest)	Set up job	##[endgroup]
+matriz (windows-latest)	Set up job	##[group]GITHUB_TOKEN Permissions
+matriz (windows-latest)	Set up job	Contents: read
+matriz (windows-latest)	Set up job	Metadata: read
+matriz (windows-latest)	Set up job	##[endgroup]
+matriz (windows-latest)	Set up job	Secret source: Actions
+matriz (windows-latest)	Set up job	Cache mode: write
+matriz (windows-latest)	Set up job	Prepare workflow directory
+matriz (windows-latest)	Set up job	Prepare all required actions
+matriz (windows-latest)	Set up job	Complete job name: matriz (windows-latest)
+matriz (windows-latest)	Valores de matrix, strategy y runner	##[group]Run echo "matrix.os=windows-latest"
+matriz (windows-latest)	Valores de matrix, strategy y runner	echo "matrix.os=windows-latest"
+matriz (windows-latest)	Valores de matrix, strategy y runner	echo "runner.os=Windows runner.arch=X64"
+matriz (windows-latest)	Valores de matrix, strategy y runner	echo "strategy.job-index=1 de strategy.job-total=2"
+matriz (windows-latest)	Valores de matrix, strategy y runner	shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+matriz (windows-latest)	Valores de matrix, strategy y runner	env:
+matriz (windows-latest)	Valores de matrix, strategy y runner	  PROYECTO: practica-10
+matriz (windows-latest)	Valores de matrix, strategy y runner	##[endgroup]
+matriz (windows-latest)	Valores de matrix, strategy y runner	matrix.os=windows-latest
+matriz (windows-latest)	Valores de matrix, strategy y runner	runner.os=Windows runner.arch=X64
+matriz (windows-latest)	Valores de matrix, strategy y runner	strategy.job-index=1 de strategy.job-total=2
+matriz (windows-latest)	Solo en Windows (runner.os)	##[group]Run $PSVersionTable.PSVersion.ToString()
+matriz (windows-latest)	Solo en Windows (runner.os)	$PSVersionTable.PSVersion.ToString()
+matriz (windows-latest)	Solo en Windows (runner.os)	shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+matriz (windows-latest)	Solo en Windows (runner.os)	env:
+matriz (windows-latest)	Solo en Windows (runner.os)	  PROYECTO: practica-10
+matriz (windows-latest)	Solo en Windows (runner.os)	##[endgroup]
+matriz (windows-latest)	Solo en Windows (runner.os)	7.6.10
+matriz (windows-latest)	Fichero temporal (runner.temp)	##[group]Run echo "temporal de windows-latest" > "$RUNNER_TEMP/archivo.txt"
+matriz (windows-latest)	Fichero temporal (runner.temp)	echo "temporal de windows-latest" > "$RUNNER_TEMP/archivo.txt"
+matriz (windows-latest)	Fichero temporal (runner.temp)	cat "$RUNNER_TEMP/archivo.txt"
+matriz (windows-latest)	Fichero temporal (runner.temp)	shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+matriz (windows-latest)	Fichero temporal (runner.temp)	env:
+matriz (windows-latest)	Fichero temporal (runner.temp)	  PROYECTO: practica-10
+matriz (windows-latest)	Fichero temporal (runner.temp)	##[endgroup]
+matriz (windows-latest)	Fichero temporal (runner.temp)	temporal de windows-latest
+matriz (windows-latest)	Complete job	Cleaning up orphan processes
+diagnostico	Set up job	Current runner version: '2.338.2'
+diagnostico	Set up job	##[group]Runner Image Provisioner
+diagnostico	Set up job	Hosted Compute Agent
+diagnostico	Set up job	Version: 20261111.635
+diagnostico	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+diagnostico	Set up job	Build Date: 2026-11-11T01:49:01Z
+diagnostico	Set up job	Worker ID: {<guid>}
+diagnostico	Set up job	Region: northcentralus
+diagnostico	Set up job	Cloud: Azure
+diagnostico	Set up job	##[endgroup]
+diagnostico	Set up job	##[group]Operating System
+diagnostico	Set up job	Ubuntu
+diagnostico	Set up job	26.04.1
+diagnostico	Set up job	LTS
+diagnostico	Set up job	##[endgroup]
+diagnostico	Set up job	##[group]Runner Image
+diagnostico	Set up job	Image: ubuntu-26.04
+diagnostico	Set up job	Version: 20261129.15.1
+diagnostico	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+diagnostico	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+diagnostico	Set up job	##[endgroup]
+diagnostico	Set up job	##[group]GITHUB_TOKEN Permissions
+diagnostico	Set up job	Contents: read
+diagnostico	Set up job	Metadata: read
+diagnostico	Set up job	##[endgroup]
+diagnostico	Set up job	Secret source: Actions
+diagnostico	Set up job	Cache mode: write
+diagnostico	Set up job	Prepare workflow directory
+diagnostico	Set up job	Prepare all required actions
+diagnostico	Set up job	Complete job name: diagnostico
+diagnostico	Diagnostico seguro	##[group]Run echo "github.repository=$D_REPO"
+diagnostico	Diagnostico seguro	echo "github.repository=$D_REPO"
+diagnostico	Diagnostico seguro	echo "github.event_name=$D_EVENTO"
+diagnostico	Diagnostico seguro	echo "github.ref_name=$D_RAMA"
+diagnostico	Diagnostico seguro	echo "github.sha (corto)=${D_SHA:0:7}"
+diagnostico	Diagnostico seguro	echo "github.workflow=$D_WORKFLOW"
+diagnostico	Diagnostico seguro	echo "github.run_number=$D_RUN"
+diagnostico	Diagnostico seguro	echo "actor es un bot=$D_ES_BOT"
+diagnostico	Diagnostico seguro	echo "runner.os=$D_OS"
+diagnostico	Diagnostico seguro	echo "runner.arch=$D_ARCH"
+diagnostico	Diagnostico seguro	echo "job.status=$D_ESTADO"
+diagnostico	Diagnostico seguro	echo "needs.preparar.outputs.entorno=$D_ENTORNO"
+diagnostico	Diagnostico seguro	echo "env.PROYECTO=$PROYECTO env.JOB_ENV=$JOB_ENV"
+diagnostico	Diagnostico seguro	echo "vars.SALUDO=${D_SALUDO:-(sin definir)}"
+diagnostico	Diagnostico seguro	if [ -n "$TOKEN_DEMO" ]; then
+diagnostico	Diagnostico seguro	  echo "secrets.TOKEN_DEMO=configurado (valor no impreso)"
+diagnostico	Diagnostico seguro	else
+diagnostico	Diagnostico seguro	  echo "secrets.TOKEN_DEMO=no disponible"
+diagnostico	Diagnostico seguro	fi
+diagnostico	Diagnostico seguro	shell: /usr/bin/bash -e {0}
+diagnostico	Diagnostico seguro	env:
+diagnostico	Diagnostico seguro	  PROYECTO: practica-10
+diagnostico	Diagnostico seguro	  JOB_ENV: diagnostico
+diagnostico	Diagnostico seguro	  D_REPO: TSCD-Fabio-Arteaga/prac-10-contextos-github-actions
+diagnostico	Diagnostico seguro	  D_EVENTO: workflow_dispatch
+diagnostico	Diagnostico seguro	  D_RAMA: main
+diagnostico	Diagnostico seguro	  D_SHA: 2a0e43f50cfab0ed4c75c732c139931eed91ecf9
+diagnostico	Diagnostico seguro	  D_WORKFLOW: Contextos de GitHub Actions
+diagnostico	Diagnostico seguro	  D_RUN: 2
+diagnostico	Diagnostico seguro	  D_ES_BOT: false
+diagnostico	Diagnostico seguro	  D_OS: Linux
+diagnostico	Diagnostico seguro	  D_ARCH: X64
+diagnostico	Diagnostico seguro	  D_ESTADO: success
+diagnostico	Diagnostico seguro	  D_ENTORNO: produccion
+diagnostico	Diagnostico seguro	  D_SALUDO: Hola desde vars
+diagnostico	Diagnostico seguro	  TOKEN_DEMO: ***
+diagnostico	Diagnostico seguro	##[endgroup]
+diagnostico	Diagnostico seguro	github.repository=TSCD-Fabio-Arteaga/prac-10-contextos-github-actions
+diagnostico	Diagnostico seguro	github.event_name=workflow_dispatch
+diagnostico	Diagnostico seguro	github.ref_name=main
+diagnostico	Diagnostico seguro	github.sha (corto)=2a0e43f
+diagnostico	Diagnostico seguro	github.workflow=Contextos de GitHub Actions
+diagnostico	Diagnostico seguro	github.run_number=2
+diagnostico	Diagnostico seguro	actor es un bot=false
+diagnostico	Diagnostico seguro	runner.os=Linux
+diagnostico	Diagnostico seguro	runner.arch=X64
+diagnostico	Diagnostico seguro	job.status=success
+diagnostico	Diagnostico seguro	needs.preparar.outputs.entorno=produccion
+diagnostico	Diagnostico seguro	env.PROYECTO=practica-10 env.JOB_ENV=diagnostico
+diagnostico	Diagnostico seguro	vars.SALUDO=Hola desde vars
+diagnostico	Diagnostico seguro	secrets.TOKEN_DEMO=configurado (valor no impreso)
+diagnostico	Complete job	Cleaning up orphan processes
+matriz (ubuntu-latest)	Set up job	Current runner version: '2.338.2'
+matriz (ubuntu-latest)	Set up job	##[group]Runner Image Provisioner
+matriz (ubuntu-latest)	Set up job	Hosted Compute Agent
+matriz (ubuntu-latest)	Set up job	Version: 20261111.635
+matriz (ubuntu-latest)	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+matriz (ubuntu-latest)	Set up job	Build Date: 2026-11-11T01:49:01Z
+matriz (ubuntu-latest)	Set up job	Worker ID: {<guid>}
+matriz (ubuntu-latest)	Set up job	Region: westus
+matriz (ubuntu-latest)	Set up job	Cloud: Azure
+matriz (ubuntu-latest)	Set up job	##[endgroup]
+matriz (ubuntu-latest)	Set up job	##[group]Operating System
+matriz (ubuntu-latest)	Set up job	Ubuntu
+matriz (ubuntu-latest)	Set up job	26.04.1
+matriz (ubuntu-latest)	Set up job	LTS
+matriz (ubuntu-latest)	Set up job	##[endgroup]
+matriz (ubuntu-latest)	Set up job	##[group]Runner Image
+matriz (ubuntu-latest)	Set up job	Image: ubuntu-26.04
+matriz (ubuntu-latest)	Set up job	Version: 20261129.15.1
+matriz (ubuntu-latest)	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+matriz (ubuntu-latest)	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+matriz (ubuntu-latest)	Set up job	##[endgroup]
+matriz (ubuntu-latest)	Set up job	##[group]GITHUB_TOKEN Permissions
+matriz (ubuntu-latest)	Set up job	Contents: read
+matriz (ubuntu-latest)	Set up job	Metadata: read
+matriz (ubuntu-latest)	Set up job	##[endgroup]
+matriz (ubuntu-latest)	Set up job	Secret source: Actions
+matriz (ubuntu-latest)	Set up job	Cache mode: write
+matriz (ubuntu-latest)	Set up job	Prepare workflow directory
+matriz (ubuntu-latest)	Set up job	Prepare all required actions
+matriz (ubuntu-latest)	Set up job	Complete job name: matriz (ubuntu-latest)
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	##[group]Run echo "matrix.os=ubuntu-latest"
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	echo "matrix.os=ubuntu-latest"
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	echo "runner.os=Linux runner.arch=X64"
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	echo "strategy.job-index=0 de strategy.job-total=2"
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	env:
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	  PROYECTO: practica-10
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	##[endgroup]
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	matrix.os=ubuntu-latest
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	runner.os=Linux runner.arch=X64
+matriz (ubuntu-latest)	Valores de matrix, strategy y runner	strategy.job-index=0 de strategy.job-total=2
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	##[group]Run uname -sr
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	uname -sr
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	env:
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	  PROYECTO: practica-10
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	##[endgroup]
+matriz (ubuntu-latest)	Solo en Linux (runner.os)	Linux 7.0.0-1020-azure
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	##[group]Run echo "temporal de ubuntu-latest" > "$RUNNER_TEMP/archivo.txt"
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	echo "temporal de ubuntu-latest" > "$RUNNER_TEMP/archivo.txt"
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	cat "$RUNNER_TEMP/archivo.txt"
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	env:
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	  PROYECTO: practica-10
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	##[endgroup]
+matriz (ubuntu-latest)	Fichero temporal (runner.temp)	temporal de ubuntu-latest
+matriz (ubuntu-latest)	Complete job	Cleaning up orphan processes
+desplegar	Set up job	Current runner version: '2.338.2'
+desplegar	Set up job	##[group]Runner Image Provisioner
+desplegar	Set up job	Hosted Compute Agent
+desplegar	Set up job	Version: 20261111.635
+desplegar	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+desplegar	Set up job	Build Date: 2026-11-11T01:49:01Z
+desplegar	Set up job	Worker ID: {<guid>}
+desplegar	Set up job	Region: eastus
+desplegar	Set up job	Cloud: Azure
+desplegar	Set up job	##[endgroup]
+desplegar	Set up job	##[group]Operating System
+desplegar	Set up job	Ubuntu
+desplegar	Set up job	26.04.1
+desplegar	Set up job	LTS
+desplegar	Set up job	##[endgroup]
+desplegar	Set up job	##[group]Runner Image
+desplegar	Set up job	Image: ubuntu-26.04
+desplegar	Set up job	Version: 20261129.15.1
+desplegar	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+desplegar	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+desplegar	Set up job	##[endgroup]
+desplegar	Set up job	##[group]GITHUB_TOKEN Permissions
+desplegar	Set up job	Contents: read
+desplegar	Set up job	Metadata: read
+desplegar	Set up job	##[endgroup]
+desplegar	Set up job	Secret source: Actions
+desplegar	Set up job	Cache mode: write
+desplegar	Set up job	Prepare workflow directory
+desplegar	Set up job	Prepare all required actions
+desplegar	Set up job	Complete job name: desplegar
+desplegar	Saludo (inputs.nombre)	##[group]Run printf 'Hola, %s\n' "$NOMBRE"
+desplegar	Saludo (inputs.nombre)	printf 'Hola, %s\n' "$NOMBRE"
+desplegar	Saludo (inputs.nombre)	shell: /usr/bin/bash -e {0}
+desplegar	Saludo (inputs.nombre)	env:
+desplegar	Saludo (inputs.nombre)	  PROYECTO: practica-10
+desplegar	Saludo (inputs.nombre)	  NOMBRE: equipo TSCD
+desplegar	Saludo (inputs.nombre)	##[endgroup]
+desplegar	Saludo (inputs.nombre)	Hola, equipo TSCD
+desplegar	Comprobacion previa a produccion	##[group]Run if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+desplegar	Comprobacion previa a produccion	if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+desplegar	Comprobacion previa a produccion	  echo "produccion solo desde main"
+desplegar	Comprobacion previa a produccion	  exit 1
+desplegar	Comprobacion previa a produccion	fi
+desplegar	Comprobacion previa a produccion	echo "rama correcta: $GITHUB_REF_NAME"
+desplegar	Comprobacion previa a produccion	shell: /usr/bin/bash -e {0}
+desplegar	Comprobacion previa a produccion	env:
+desplegar	Comprobacion previa a produccion	  PROYECTO: practica-10
+desplegar	Comprobacion previa a produccion	  NOMBRE: equipo TSCD
+desplegar	Comprobacion previa a produccion	##[endgroup]
+desplegar	Comprobacion previa a produccion	rama correcta: main
+desplegar	Despliegue de produccion	##[group]Run echo "Despliegue SIMULADO en produccion"
+desplegar	Despliegue de produccion	echo "Despliegue SIMULADO en produccion"
+desplegar	Despliegue de produccion	shell: /usr/bin/bash -e {0}
+desplegar	Despliegue de produccion	env:
+desplegar	Despliegue de produccion	  PROYECTO: practica-10
+desplegar	Despliegue de produccion	  NOMBRE: equipo TSCD
+desplegar	Despliegue de produccion	##[endgroup]
+desplegar	Despliegue de produccion	Despliegue SIMULADO en produccion
+desplegar	Complete job	Cleaning up orphan processes
+resumen	Set up job	Current runner version: '2.338.2'
+resumen	Set up job	##[group]Runner Image Provisioner
+resumen	Set up job	Hosted Compute Agent
+resumen	Set up job	Version: 20261111.635
+resumen	Set up job	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+resumen	Set up job	Build Date: 2026-11-11T01:49:01Z
+resumen	Set up job	Worker ID: {<guid>}
+resumen	Set up job	Region: us-west-2
+resumen	Set up job	Cloud: AWS
+resumen	Set up job	##[endgroup]
+resumen	Set up job	##[group]Operating System
+resumen	Set up job	Ubuntu
+resumen	Set up job	26.04.1
+resumen	Set up job	LTS
+resumen	Set up job	##[endgroup]
+resumen	Set up job	##[group]Runner Image
+resumen	Set up job	Image: ubuntu-26.04
+resumen	Set up job	Version: 20261129.15.1
+resumen	Set up job	Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+resumen	Set up job	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+resumen	Set up job	##[endgroup]
+resumen	Set up job	##[group]GITHUB_TOKEN Permissions
+resumen	Set up job	Contents: read
+resumen	Set up job	Metadata: read
+resumen	Set up job	##[endgroup]
+resumen	Set up job	Secret source: Actions
+resumen	Set up job	Cache mode: write
+resumen	Set up job	Prepare workflow directory
+resumen	Set up job	Prepare all required actions
+resumen	Set up job	Complete job name: resumen
+resumen	Resultado de cada job (needs)	##[group]Run echo "preparar=success"
+resumen	Resultado de cada job (needs)	echo "preparar=success"
+resumen	Resultado de cada job (needs)	echo "matriz=success"
+resumen	Resultado de cada job (needs)	echo "evento=success"
+resumen	Resultado de cada job (needs)	echo "desplegar=success"
+resumen	Resultado de cada job (needs)	echo "diagnostico=success"
+resumen	Resultado de cada job (needs)	shell: /usr/bin/bash -e {0}
+resumen	Resultado de cada job (needs)	env:
+resumen	Resultado de cada job (needs)	  PROYECTO: practica-10
+resumen	Resultado de cada job (needs)	##[endgroup]
+resumen	Resultado de cada job (needs)	preparar=success
+resumen	Resultado de cada job (needs)	matriz=success
+resumen	Resultado de cada job (needs)	evento=success
+resumen	Resultado de cada job (needs)	desplegar=success
+resumen	Resultado de cada job (needs)	diagnostico=success
+resumen	Complete job	Cleaning up orphan processes
